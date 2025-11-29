@@ -37,6 +37,15 @@ const GlobalStyle = createGlobalStyle`
     }
 `;
 
+/**
+ * Custom Next.js App component.
+ *
+ * This component wraps the entire application and is used for:
+ * - Applying global styles.
+ * - Adding global <head> tags like metadata, favicons, and external stylesheets.
+ *
+ * @extends {NextApp}
+ */
 class App extends NextApp {
     render() {
         const { Component, pageProps } = this.props;

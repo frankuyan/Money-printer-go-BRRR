@@ -87,6 +87,23 @@ const Row = styled.div`
     justify-content: space-between;
 `;
 
+/**
+ * A component that contains the main controls for the application.
+ *
+ * This component includes the title, the printer speed slider, and buttons for
+ * changing the ticker symbol and muting the audio.
+ *
+ * @param {object} props - The component props.
+ * @param {function} props.handleRateSlider - The function to call when the slider value changes.
+ * @param {function} props.handleChangeSymbol - The function to call when the ticker symbol changes.
+ * @param {string} props.symbol - The current ticker symbol.
+ * @param {object} props.playbackProps - The playback props.
+ * @param {boolean} props.playbackProps.playing - Whether the audio is playing.
+ * @param {number} props.playbackProps.playbackRate - The playback rate.
+ * @param {boolean} props.playbackProps.muted - Whether the audio is muted.
+ * @param {function} props.playbackProps.handleToggleMute - The function to call to toggle mute.
+ * @returns {JSX.Element} The rendered controls component.
+ */
 const Controls = ({
     handleRateSlider,
     handleChangeSymbol,

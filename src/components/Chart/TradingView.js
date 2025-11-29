@@ -35,6 +35,14 @@ export const Themes = {
 const SCRIPT_ID = 'tradingview-widget-script';
 const CONTAINER_ID = 'tradingview-widget';
 
+/**
+ * A React component that wraps the TradingView widget.
+ *
+ * This component is responsible for loading the TradingView widget script,
+ * initializing the widget, and cleaning up when the component is unmounted.
+ *
+ * @extends {PureComponent}
+ */
 class TradingViewWidget extends PureComponent {
     containerId = CONTAINER_ID;
 
@@ -45,6 +53,10 @@ class TradingViewWidget extends PureComponent {
         this.initWidget();
     };
 
+    /**
+     * Checks if the component is running in a browser environment.
+     * @returns {boolean} True if the component is running in a browser environment, false otherwise.
+     */
     canUseDOM = () =>
         !!(
             typeof window !== 'undefined' &&
@@ -52,6 +64,10 @@ class TradingViewWidget extends PureComponent {
             window.document.createElement
         );
 
+    /**
+     * Appends the TradingView widget script to the document head.
+     * @param {function} onload - The callback to execute when the script has loaded.
+     */
     appendScript = onload => {
         if (!this.canUseDOM()) {
             onload();
@@ -76,10 +92,22 @@ class TradingViewWidget extends PureComponent {
         document.getElementsByTagName('head')[0].appendChild(script);
     };
 
+    /**
+     * Gets the TradingView widget script element.
+     * @returns {HTMLElement} The script element.
+     */
     getScriptElement = () => document.getElementById(SCRIPT_ID);
 
+    /**
+     * Checks if the TradingView widget script has already been appended to the document.
+     * @returns {boolean} True if the script exists, false otherwise.
+     */
     scriptExists = () => this.getScriptElement() !== null;
 
+    /**
+     * Updates the onload listener for the TradingView widget script.
+     * @param {function} onload - The new onload callback.
+     */
     updateOnloadListener = onload => {
         const script = this.getScriptElement();
         const oldOnload = script.onload;
@@ -89,6 +117,9 @@ class TradingViewWidget extends PureComponent {
         });
     };
 
+    /**
+     * Initializes the TradingView widget.
+     */
     initWidget = () => {
         /* global TradingView */
         if (
@@ -118,11 +149,18 @@ class TradingViewWidget extends PureComponent {
         new TradingView[widgetType](config);
     };
 
+    /**
+     * Cleans up the TradingView widget.
+     */
     cleanWidget = () => {
         if (!this.canUseDOM()) return;
         document.getElementById(this.containerId).innerHTML = '';
     };
 
+    /**
+     * Gets the style for the widget container.
+     * @returns {object} The style object.
+     */
     getStyle = () => {
         if (!this.props.autosize) return {};
         return {
@@ -131,6 +169,10 @@ class TradingViewWidget extends PureComponent {
         };
     };
 
+    /**
+     * Renders the widget container.
+     * @returns {JSX.Element} The rendered widget container.
+     */
     render = () => <section id={this.containerId} style={this.getStyle()} />;
 }
 

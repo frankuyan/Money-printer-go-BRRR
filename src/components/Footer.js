@@ -87,6 +87,15 @@ const Icon = styled(FontAwesomeIcon)`
     ${linkHoverContents}
 `;
 
+/**
+ * A styled link that opens in a new tab.
+ *
+ * @param {object} props - The component props.
+ * @param {React.ReactNode} [props.children] - The link content.
+ * @param {object} [props.icon] - The Font Awesome icon object.
+ * @param {string} [props.color] - The link color.
+ * @returns {JSX.Element} The rendered external link component.
+ */
 const ExternalLink = ({ children, icon, color, ...props }) => (
     <Link target="_blank" rel="noopener noreferrer" color={color} {...props}>
         {icon && (
@@ -155,6 +164,21 @@ const twitterIntent = ({ url, handle, text, hashtags }) =>
         )}`
     );
 
+/**
+ * The footer component.
+ *
+ * This component displays the footer, which contains links to the project
+ * homepage, social media, and other resources.
+ *
+ * @param {object} props - The component props.
+ * @param {string} props.homepage - The URL of the project homepage.
+ * @param {object} props.tweet - The tweet data.
+ * @param {string} props.tweet.url - The URL to tweet.
+ * @param {string} props.tweet.text - The tweet text.
+ * @param {string[]} props.tweet.hashtags - The tweet hashtags.
+ * @param {object[]} props.items - The footer items.
+ * @returns {JSX.Element} The rendered footer component.
+ */
 const Footer = ({ homepage, tweet, items, ...props }) => {
     const footerItems = [
         {
