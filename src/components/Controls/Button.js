@@ -24,6 +24,16 @@ const Icon = styled(FontAwesomeIcon)`
     margin-top: -0.125em;
 `;
 
+/**
+ * A styled button component.
+ *
+ * This component renders a button with an optional icon.
+ *
+ * @param {object} props - The component props.
+ * @param {string} [props.label] - The button label.
+ * @param {object} [props.icon] - The Font Awesome icon object.
+ * @returns {JSX.Element} The rendered button component.
+ */
 const Button = ({ label, icon, ...props }) => (
     <StyledButton icon {...props}>
         {icon && <Icon icon={icon} />}

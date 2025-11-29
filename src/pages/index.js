@@ -21,6 +21,15 @@ const Main = styled.main`
     overflow: hidden;
 `;
 
+/**
+ * The main page of the application.
+ *
+ * This component orchestrates the main page, including the chart, printer,
+ * controls, and footer. It also manages the state of the application,
+ * such as the playback rate and the selected symbol.
+ *
+ * @returns {JSX.Element} The rendered main page.
+ */
 const Home = () => {
     const [playing, setPlaying] = useState(true);
     const [playbackRate, setPlaybackRate] = useState(25);

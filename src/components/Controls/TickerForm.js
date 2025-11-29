@@ -49,6 +49,15 @@ const TickerInput = styled.input`
     }
 `;
 
+/**
+ * A form for entering a custom ticker symbol.
+ *
+ * @param {object} props - The component props.
+ * @param {string} props.symbol - The current ticker symbol.
+ * @param {function} props.handleChangeSymbol - The function to call when the ticker symbol changes.
+ * @param {function} props.handleToggle - The function to call to toggle the form visibility.
+ * @returns {JSX.Element} The rendered ticker form component.
+ */
 const TickerForm = ({ symbol, handleChangeSymbol, handleToggle, ...props }) => {
     const inputRef = useRef();
 

@@ -16,6 +16,15 @@ const ChartWrapper = styled.div`
     }
 `;
 
+/**
+ * A component that displays a trading chart.
+ *
+ * This component wraps the TradingView widget and positions it on the page.
+ *
+ * @param {object} props - The component props.
+ * @param {string} props.symbol - The ticker symbol to display.
+ * @returns {JSX.Element} The rendered chart component.
+ */
 const Chart = ({ symbol, ...props }) => (
     <ChartWrapper {...props}>
         <TradingView symbol={symbol} />

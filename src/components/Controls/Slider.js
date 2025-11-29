@@ -33,6 +33,12 @@ const StyledThumb = styled.div`
     cursor: grab;
 `;
 
+/**
+ * The thumb component for the slider.
+ * @param {object} props - The component props.
+ * @param {object} state - The component state.
+ * @returns {JSX.Element} The rendered thumb component.
+ */
 const Thumb = (props, state) => <StyledThumb {...props} value={state.value} />;
 
 const StyledTrack = styled.div`
@@ -43,8 +49,19 @@ const StyledTrack = styled.div`
     overflow: auto;
 `;
 
+/**
+ * The track component for the slider.
+ * @param {object} props - The component props.
+ * @param {object} state - The component state.
+ * @returns {JSX.Element} The rendered track component.
+ */
 const Track = (props, state) => <StyledTrack {...props} index={state.index} />;
 
+/**
+ * A styled slider component.
+ * @param {object} props - The component props.
+ * @returns {JSX.Element} The rendered slider component.
+ */
 const Slider = props => (
     <Container>
         <StyledSlider

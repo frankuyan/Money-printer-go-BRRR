@@ -14,6 +14,14 @@ const MusicPlayer = styled(Player)`
     z-index: -2;
 `;
 
+/**
+ * A component that plays background music from YouTube.
+ *
+ * @param {object} props - The component props.
+ * @param {number} props.playbackRate - The playback rate.
+ * @param {function} props.handleToggleMute - The function to call to toggle mute.
+ * @returns {JSX.Element} The rendered music component.
+ */
 const Music = ({ playbackRate, handleToggleMute, ...props }) => (
     <MusicPlayer
         url="https://www.youtube.com/watch?v=fTFxE32onKs"

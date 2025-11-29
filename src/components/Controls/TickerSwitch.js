@@ -24,12 +24,27 @@ const Button = styled.button`
     cursor: pointer;
 `;
 
+/**
+ * A component for switching between ticker symbols.
+ *
+ * @param {object} props - The component props.
+ * @param {string} props.symbol - The current ticker symbol.
+ * @param {function} props.handleChangeSymbol - The function to call when the ticker symbol changes.
+ * @returns {JSX.Element} The rendered ticker switch component.
+ */
 const TickerSwitch = ({ symbol, handleChangeSymbol }) => {
     const handleClick = event => {
         event.preventDefault();
         handleChangeSymbol(event.target.value);
     };
 
+    /**
+     * A button for the ticker switch.
+     *
+     * @param {object} props - The component props.
+     * @param {string} props.value - The ticker symbol for this button.
+     * @returns {JSX.Element} The rendered switch button component.
+     */
     const SwitchButton = ({ value }) => (
         <Button
             type="button"

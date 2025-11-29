@@ -45,6 +45,19 @@ const PrinterPlayer = styled(Player)`
     }
 `;
 
+/**
+ * A component that displays the printer animation.
+ *
+ * This component plays a video of a printer, and the playback speed is
+ * controlled by the `playbackRate` prop.
+ *
+ * @param {object} props - The component props.
+ * @param {boolean} props.playing - Whether the printer is printing.
+ * @param {boolean} props.muted - Whether the audio is muted.
+ * @param {number} props.playbackRate - The playback rate.
+ * @param {function} props.handleToggleMute - The function to call to toggle mute.
+ * @returns {JSX.Element} The rendered printer component.
+ */
 const Printer = ({
     playing,
     muted,
