@@ -1,0 +1,4 @@
+## 2024-05-23 - Missing Security Headers in Next.js Static Export
+**Vulnerability:** The application is deployed as a static export (`next export`) to Vercel. By default, Next.js configuration (`next.config.js`) headers do not apply to static exports, and Vercel does not add security headers like CSP, X-Frame-Options, or HSTS by default. This leaves the application vulnerable to XSS, Clickjacking, and other attacks.
+**Learning:** For Next.js static exports on Vercel, security headers must be explicitly configured in `now.json` (or `vercel.json`) using the `headers` key. The configuration in `next.config.js` is ignored for static sites served by Vercel's CDN.
+**Prevention:** Always verify security headers in the deployment configuration (`now.json`/`vercel.json`) for static site deployments, rather than relying on framework-level configuration which might be bypassed during static export.
